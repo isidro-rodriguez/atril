@@ -1,0 +1,34 @@
+# .github/workflows/backup-gitlab.yaml
+# Replica ramas y etiquetas en GitLab en cada push.
+name: Backup a GitLab
+
+on:
+  push:
+    branches: ['**']
+    tags: ['**']
+  delete:
+  workflow_dispatch:
+
+concurrency:
+  group: backup-gitlab
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    # Las ejecuciones lanzadas por Dependabot no reciben secrets: se omiten
+    if: github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push a GitLab
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+          GL_REPO: isidro-rodriguez/${{ github.event.repository.name }}
+        run: |
+          git fetch --prune origin \
+            '+refs/heads/*:refs/remotes/origin/*' '+refs/tags/*:refs/tags/*'
+          git push --prune "https://oauth2:${GITLAB_TOKEN}@gitlab.com/${GL_REPO}.git" \
+            'refs/remotes/origin/*:refs/heads/*' 'refs/tags/*:refs/tags/*'
