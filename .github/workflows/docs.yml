@@ -84,7 +84,7 @@ jobs:
         run: uv sync --locked
 
       - name: Recuperar las capturas
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: capturas-${{ inputs.tag }}
           path: docs/assets/images/capturas
