@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.13"
 
 [[package]]
@@ -673,14 +673,14 @@ wheels = [
 
 [[package]]
 name = "techsical"
-version = "0.4.0"
+version = "0.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "zensical" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b8/cd/a680053051e114a459121d6c4009ce1f176770aab3a2c2693d17ef235344/techsical-0.4.0.tar.gz", hash = "sha256:62d91e052085d4cc4b8f1f1b55a5f8d7c7226b2ba946043eba32eea92efee3fc", size = 439638, upload-time = "2026-11-18T10:48:12.667Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/49/d3/bfeafeaf2d3ce15ece0fb2d257890202261f41a3e11d4fec6fe966f39209/techsical-0.5.0.tar.gz", hash = "sha256:d92f6b7fdaddeb5bc5b5bce7ce8ddca79579e1cf90458f8a7823baab734323b2", size = 439612, upload-time = "2026-11-21T19:06:08.122Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/23/b8/a1d3633bda91cedb75a1605c7a63c98654ea17f6c01cf71363ff1f5ac1f7/techsical-0.4.0-py3-none-any.whl", hash = "sha256:7384f3c911c09edb7f82c34f134f5f9110ae692b8bb39dceb3779beffb96fe03", size = 448053, upload-time = "2026-11-18T10:48:11.309Z" },
+    { url = "https://files.pythonhosted.org/packages/7f/97/f704e0774b776ed3127ac4febf4294b55a4b61939c6f0a049379abfbbda5/techsical-0.5.0-py3-none-any.whl", hash = "sha256:0fc340f8cfbba1de5940cf9c6537b5da01189006faf7b0185f7432c4dab8d9d4", size = 448050, upload-time = "2026-11-21T19:06:06.922Z" },
 ]
 
 [[package]]
